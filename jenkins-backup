@@ -192,7 +192,7 @@ if [ -d $GIT_DIR/.jenkins-backup ] ; then
   done
 fi
 
-grep -Ri '<[^>]*\(token\|pass\|secret\|api\|key\)[^>]*>\|>{[^}]*}<' --exclude-dir=.git --include='*.xml' | sed 's|.xml:.*|.xml|' | sort | uniq | while IFS= read -r file; do
+grep -Ri '<[^>]*\(token\|pass\|access\|secret\|api\|key\)[^>]*>\|>{[^}]*}<' --exclude-dir=.git --include='*.xml' | sed 's|.xml:.*|.xml|' | sort | uniq | while IFS= read -r file; do
   ${script_dir}/jenkins-encrypt.py ${FORCE_ENCRYPT} -p -P $LOCALCLI_KEY "${file}"
 done
 
