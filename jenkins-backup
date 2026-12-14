@@ -192,7 +192,7 @@ if [ -d $GIT_DIR/.jenkins-backup ] ; then
   done
 fi
 
-grep -Ri '<[^>]*\(token\|pass\|access\|secret\|api\|key\)[^>]*>\|>{[^}]*}<' --exclude-dir=.git --include='*.xml' | sed 's|.xml:.*|.xml|' | sort | uniq | while IFS= read -r file; do
+grep -Ri '<[^>]*\(token\|pass\|secret\|api\|key\)[^>]*>\|>{[^}]*}<' --exclude-dir=.git --include='*.xml' | sed 's|.xml:.*|.xml|' | sort | uniq | while IFS= read -r file; do
   ${script_dir}/jenkins-encrypt.py ${FORCE_ENCRYPT} -p -P $LOCALCLI_KEY "${file}"
 done
 
@@ -212,7 +212,7 @@ done
 
 rm -f files.conf jenkins-backup-invalid-files.txt
 
-grep -Ri '<[^>]*\(token\|pass\|access\|secret\|api\|key\)[^>]*>' --exclude-dir=.git --include='*.xml' $GIT_DIR | grep '^[^:]*: *<' | grep -v '^[^:]*: *<[^>]*> *$' | while IFS= read -r data ; do
+grep -Ri '<[^>]*\(token\|pass\|secret\|api\|key\)[^>]*>' --exclude-dir=.git --include='*.xml' $GIT_DIR | grep '^[^:]*: *<' | grep -v '^[^:]*: *<[^>]*> *$' | while IFS= read -r data ; do
   f=$(echo $data | sed 's|:.*||')
   d=$(echo $data | sed 's|^[^:]*:||')
   [ $(echo $d | grep -f ${script_dir}/etc/pass_keys.txt | wc -l) -gt 0 ] && continue
